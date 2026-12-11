@@ -99,6 +99,8 @@
         window.dataLayer.push({ event: 'whatsapp_click', click_source: source });
       }
       if (typeof window.fbq === 'function') {
+        // Evento estándar (Meta lo usa para optimizar la pauta) + personalizado
+        window.fbq('track', 'Contact', { source: source });
         window.fbq('trackCustom', 'WhatsAppClick', { source: source });
       }
     });
